@@ -1,0 +1,22 @@
+{% extends 'dashboard_base.html' %}{% block dash %}
+<h1>Dashboard</h1>
+{% include 'core/_analytics_filters.html' %}
+<div class="d-flex gap-2 flex-wrap mb-4">
+<a class="btn btn-primary" href="{% url 'project_add' %}">Add Project</a>
+<a class="btn btn-primary" href="{% url 'task_add' %}">Add Task</a>
+<a class="btn btn-primary" href="{% url 'dash_experience_add' %}">Add Experience</a>
+<a class="btn btn-primary" href="{% url 'jobs_add' %}">Add Job Application</a>
+<a class="btn btn-primary" href="{% url 'ai_idea' %}">Generate AI Idea</a></div>
+<div class="row g-3">
+{% for label,val in kpi.items %}<div class="col-md-3"><div class="card p-3 text-center"><div class="kpi">{{ val }}</div><div class="text-capitalize">{{ label }}</div></div></div>{% endfor %}
+</div>
+<div class="row g-3 mt-2">
+<div class="col-md-6"><div class="card p-4"><h4>Recent Tasks</h4>{% for t in recent_tasks %}<p>{{ t.title }} <span class="badge-soft">{{ t.get_status_display }}</span></p>{% empty %}<p>No tasks yet.</p>{% endfor %}</div></div>
+<div class="col-md-6"><div class="card p-4"><h4>Current Projects</h4>{% for p in current_projects %}<p>{{ p.name }}</p><div class="progress"><div class="progress-bar" style="width:{{ p.progress }}%"></div></div>{% empty %}<p>No projects in progress.</p>{% endfor %}</div></div>
+<div class="col-md-6"><div class="card p-4"><h4>Upcoming Deadlines</h4>{% for t in deadlines %}<p>{{ t.title }} — {{ t.deadline }}</p>{% empty %}<p>No upcoming deadlines.</p>{% endfor %}</div></div>
+<div class="col-md-6"><div class="card p-4"><h4>Job Applications</h4>{% for j in jobs %}<p>{{ j.position }} at {{ j.company }} <span class="badge-soft">{{ j.get_status_display }}</span></p>{% empty %}<p>No applications yet.</p>{% endfor %}</div></div>
+<div class="col-md-6"><div class="card p-4"><h4>AI Suggestions</h4>{% for i in insights %}<p><b>{{ i.title }}:</b> {{ i.recommendation }}</p>{% endfor %}</div></div>
+<div class="col-md-6"><div class="card p-4"><h4>Tasks Chart</h4><canvas id="tc"></canvas></div></div>
+</div>
+<script>const c={{ chart|safe }};new Chart(tc,{type:'bar',data:{labels:c.tasks_column.labels,datasets:[{data:c.tasks_column.data,backgroundColor:['#7c3aed','#ddd6fe']}]}});</script>
+{% endblock %}

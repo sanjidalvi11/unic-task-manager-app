@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% block content %}
+<div class="container-fluid"><div class="row">
+<aside class="col-md-3 col-lg-2 sidebar">
+<h5 class="text-white mb-3">Private Dashboard</h5>
+<a href="{% url 'dashboard' %}">Dashboard</a><a href="{% url 'my_tasks' %}">My Tasks</a>
+<a href="{% url 'my_projects' %}">Projects</a><a href="{% url 'portfolio_manager' %}">Portfolio Manager</a>
+<a href="{% url 'dash_experience' %}">Experience</a><a href="{% url 'dash_skills' %}">Skills</a>
+<a href="{% url 'jobs' %}">Job Tracker</a><a href="{% url 'clients' %}">Freelance Clients</a>
+<a href="{% url 'ai_idea' %}">AI Idea Generator</a><a href="{% url 'ai_assistant' %}">AI Portfolio Assistant</a>
+<a href="{% url 'analytics' %}">Analytics</a><a href="{% url 'reports' %}">Reports</a>
+<a href="{% url 'settings' %}">Settings</a>
+<form method="post" action="{% url 'logout' %}" class="mt-3">{% csrf_token %}<button class="btn btn-light w-100">Logout</button></form>
+</aside>
+<main class="col-md-9 col-lg-10 py-4 px-4">{% block dash %}{% endblock %}</main>
+</div></div>{% endblock %}

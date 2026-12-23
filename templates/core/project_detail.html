@@ -1,0 +1,22 @@
+{% extends 'base.html' %}{% block content %}<div class="container py-5">
+{% if preview %}<div class="alert alert-warning">Private preview — not public until you publish it.</div>{% endif %}
+<h1>{{ p.name }}</h1><p><span class="badge-soft">{{ p.category }}</span> <span class="badge-soft">{{ p.get_status_display }}</span>
+{% for t in p.tech_list %}<span class="badge-soft">{{ t }}</span> {% endfor %}</p>
+{% if p.image %}<img src="{{ p.image.url }}" class="img-fluid rounded mb-4">{% endif %}
+<div class="progress mb-4"><div class="progress-bar" style="width:{{ p.progress }}%"></div></div>
+{% for title,text in p.sections %}{% endfor %}
+<h3>Project Overview</h3><p>{{ p.overview|default:p.description|linebreaks }}</p>
+{% if p.problem %}<h3>Problem Statement</h3><p>{{ p.problem|linebreaks }}</p>{% endif %}
+{% if p.objectives %}<h3>Objectives</h3><p>{{ p.objectives|linebreaks }}</p>{% endif %}
+{% if p.solution %}<h3>Solution</h3><p>{{ p.solution|linebreaks }}</p>{% endif %}
+<h3>Technologies</h3><p>{{ p.technologies }}</p>
+{% if p.features %}<h3>Features</h3><p>{{ p.features|linebreaks }}</p>{% endif %}
+{% if p.images.all %}<h3>Screenshots</h3><div class="row">{% for im in p.images.all %}<div class="col-md-4"><img src="{{ im.image.url }}" class="img-fluid rounded"><p>{{ im.caption }}</p></div>{% endfor %}</div>{% endif %}
+{% if p.process %}<h3>Development Process</h3><p>{{ p.process|linebreaks }}</p>{% endif %}
+{% if p.challenges %}<h3>Challenges</h3><p>{{ p.challenges|linebreaks }}</p>{% endif %}
+{% if p.results %}<h3>Results</h3><p>{{ p.results|linebreaks }}</p>{% endif %}
+{% if p.lessons %}<h3>Lessons Learned</h3><p>{{ p.lessons|linebreaks }}</p>{% endif %}
+{% if p.milestones.all %}<h3>Milestones</h3><ul>{% for m in p.milestones.all %}<li>{% if m.is_done %}✓{% else %}○{% endif %} {{ m.title }} {{ m.due_date|default:'' }}</li>{% endfor %}</ul>{% endif %}
+<div class="d-flex gap-2">{% if p.github_url %}<a class="btn btn-outline-primary" href="{{ p.github_url }}">GitHub</a>{% endif %}
+{% if p.live_url %}<a class="btn btn-primary" href="{{ p.live_url }}">Live Demo</a>{% endif %}</div>
+</div>{% endblock %}

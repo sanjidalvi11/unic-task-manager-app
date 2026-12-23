@@ -1,0 +1,10 @@
+{% extends 'dashboard_base.html' %}{% block dash %}
+<h1>Freelance Clients</h1><p class="text-muted">Private — financial data is never public.</p>
+<div class="d-flex gap-2 mb-3"><a class="btn btn-primary" href="{% url 'clients_add' %}">Add Client</a>
+<a class="btn btn-outline-primary" href="{% url 'freelance_projects' %}">Freelance Projects</a>
+<a class="btn btn-outline-primary" href="{% url 'payments' %}">Payments</a></div>
+{% for c in items %}<div class="card p-3 mb-2"><b>{{ c.name }}</b> {{ c.company }}
+<p>{% for fp in c.projects.all %}{{ fp.project_name }}: budget {{ fp.budget }}, paid {{ fp.paid }}, deadline {{ fp.deadline|default:'-' }}<br>{% empty %}No projects yet.{% endfor %}</p>
+<div class="d-flex gap-2"><a class="btn btn-sm btn-outline-primary" href="{% url 'clients_edit' c.pk %}">Edit</a>
+<form method="post" action="{% url 'clients_delete' c.pk %}" onsubmit="return confirm('Delete?')">{% csrf_token %}<button class="btn btn-sm btn-outline-danger">Delete</button></form></div></div>
+{% empty %}<p>No clients yet.</p>{% endfor %}{% endblock %}

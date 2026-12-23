@@ -1,0 +1,9 @@
+# Optional extras — NOT needed to run locally.
+# Install only if you want them:  pip install -r requirements-optional.txt
+# - pandas/numpy: analytics uses them when present, pure-Python fallback otherwise
+# - psycopg: PostgreSQL in production (DATABASE_URL)
+# - gunicorn: production server on Linux hosting
+pandas>=2.0
+numpy>=1.26
+psycopg[binary]>=3.1
+gunicorn>=21.0

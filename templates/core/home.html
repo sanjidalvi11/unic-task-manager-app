@@ -1,0 +1,22 @@
+{% extends 'base.html' %}{% block content %}
+<section class="hero"><div class="container"><div class="row align-items-center">
+<div class="col-md-8"><h1 class="display-4 fw-bold">{{ site.name }}</h1>
+<h3 class="text-primary">{{ site.title }}</h3><p class="lead">{{ site.tagline }}</p><p>{{ site.intro }}</p>
+<div class="d-flex gap-2 flex-wrap">
+<a class="btn btn-primary" href="{% url 'portfolio' %}">View My Projects</a>
+<a class="btn btn-outline-primary" href="{% url 'resume' %}">Download Resume</a>
+<a class="btn btn-outline-primary" href="{% url 'contact' %}">Hire Me</a>
+<a class="btn btn-outline-primary" href="{{ site.github_url }}">GitHub</a>
+<a class="btn btn-outline-primary" href="{{ site.linkedin_url }}">LinkedIn</a></div></div>
+<div class="col-md-4 text-center">{% if site.profile_image %}<img src="{{ site.profile_image.url }}" class="rounded-circle" width="180">{% else %}<div class="avatar mx-auto">SA</div>{% endif %}</div>
+</div></div></section>
+<div class="container py-5">
+<h2>Skills Overview</h2><div class="row g-3 mb-5">{% for s in skills %}<div class="col-md-3"><div class="card p-3"><b>{{ s.name }}</b><small>{{ s.category }}</small>
+<div class="progress mt-2"><div class="progress-bar" style="width:{{ s.proficiency }}%"></div></div></div></div>{% empty %}<p>No skills published yet.</p>{% endfor %}</div>
+<h2>Featured Projects</h2><div class="row g-3 mb-5">{% for p in featured %}{% include 'core/_project_card.html' %}{% empty %}<p>No projects published yet.</p>{% endfor %}</div>
+<h2>Work Journey Preview</h2><div class="row g-3 mb-5">{% for p in journey %}<div class="col-md-3"><div class="card p-3"><b>{{ p.name }}</b><span class="badge-soft">{{ p.get_status_display }}</span>
+<div class="progress mt-2"><div class="progress-bar" style="width:{{ p.progress }}%"></div></div></div></div>{% endfor %}</div>
+<h2>Experience Preview</h2>{% for e in experiences %}<div class="card p-3 mb-2"><b>{{ e.position }}</b> — {{ e.company }}</div>{% empty %}<p>Experience will be added by the owner when available.</p>{% endfor %}
+<h2 class="mt-4">Achievements</h2>{% for a in achievements %}<div class="card p-3 mb-2"><b>{{ a.title }}</b><p>{{ a.description }}</p></div>{% empty %}<p>No achievements published yet.</p>{% endfor %}
+<div class="card p-4 mt-5 text-center"><h3>Have a project in mind?</h3><a class="btn btn-primary" href="{% url 'contact' %}">Contact Me</a></div>
+</div>{% endblock %}

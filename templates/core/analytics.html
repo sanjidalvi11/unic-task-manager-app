@@ -1,0 +1,22 @@
+{% extends 'dashboard_base.html' %}{% block dash %}
+<h1>Business Intelligence Dashboard</h1>
+{% include 'core/_analytics_filters.html' %}
+<div class="row g-3">{% for label,val in kpi.items %}<div class="col-md-3"><div class="card p-3 text-center"><div class="kpi">{{ val }}</div><div class="text-capitalize">{{ label }}</div></div></div>{% endfor %}</div>
+<div class="row g-3 mt-2">
+<div class="col-md-6"><div class="card p-4"><h4>Project Progress Over Time</h4><canvas id="c1"></canvas></div></div>
+<div class="col-md-6"><div class="card p-4"><h4>Completed vs Pending Tasks</h4><canvas id="c2"></canvas></div></div>
+<div class="col-md-6"><div class="card p-4"><h4>Projects by Category</h4><canvas id="c3"></canvas></div></div>
+<div class="col-md-6"><div class="card p-4"><h4>Project Status</h4><canvas id="c4"></canvas></div></div>
+<div class="col-md-6"><div class="card p-4"><h4>Job Application Status</h4><canvas id="c5"></canvas></div></div>
+<div class="col-md-6"><div class="card p-4"><h4>Monthly Productivity</h4><canvas id="c6"></canvas></div></div>
+<div class="col-md-6"><div class="card p-4"><h4>Job Application Funnel</h4><canvas id="c7"></canvas></div></div>
+<div class="col-md-6"><div class="card p-4"><h4>Project Timeline</h4><div id="timeline"></div></div></div>
+</div>
+<h3 class="mt-4">AI Key Insights</h3>
+{% for i in insights %}<div class="card p-3 mb-2"><b>{{ i.title }}</b><p>{{ i.explanation }}<br><small>Data: {{ i.data }}</small><br>{{ i.recommendation }}</p></div>{% endfor %}
+<script>const c={{ chart|safe }};const P=['#7c3aed','#a78bfa','#4c1d95','#ddd6fe','#8b5cf6','#c4b5fd'];
+function ch(id,type,d){new Chart(document.getElementById(id),{type:type,data:{labels:d.labels,datasets:[{data:d.data,backgroundColor:P,borderColor:'#7c3aed',fill:false}]}});}
+ch('c1','line',c.progress_line);ch('c2','bar',c.tasks_column);ch('c3','pie',c.category_pie);
+ch('c4','doughnut',c.status_donut);ch('c5','bar',c.job_bar);ch('c6','line',c.monthly_line);ch('c7','bar',c.funnel);
+document.getElementById('timeline').innerHTML=c.timeline.map(t=>`<p>${t.date} — <b>${t.name}</b> (${t.status}, ${t.progress}%)</p>`).join('')||'No projects yet.';</script>
+{% endblock %}

@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block content %}<div class="container py-5"><h1>My Journey</h1>
+{% for key,projects in groups.items %}<h2 class="mt-5 text-capitalize">{{ key|cut:'_' }}</h2>
+<div class="row g-3">{% for p in projects %}{% include 'core/_project_card.html' %}
+{% if p.milestones.all %}<div class="col-12"><small>Milestones: {% for m in p.milestones.all %}{% if m.is_done %}✓{% else %}○{% endif %} {{ m.title }} · {% endfor %}</small></div>{% endif %}
+{% empty %}<p>Nothing here yet.</p>{% endfor %}</div>{% endfor %}</div>{% endblock %}

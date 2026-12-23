@@ -1,0 +1,20 @@
+{% extends 'dashboard_base.html' %}{% block dash %}
+<h1>Reports</h1><p>Export your private data. Exports require login and contain only your records.</p>
+{% for kind in 'tasks,projects,jobs,clients,payments'|cut:' ' %}{% endfor %}
+<div class="row g-3">
+{% for kind in kinds %}{% endfor %}
+<div class="col-md-4"><div class="card p-4"><h4>Tasks</h4><a class="btn btn-primary" href="{% url 'export_csv' 'tasks' %}">CSV</a> <a class="btn btn-outline-primary" href="{% url 'export_excel' 'tasks' %}">Excel</a></div></div>
+<div class="col-md-4"><div class="card p-4"><h4>Projects</h4><a class="btn btn-primary" href="{% url 'export_csv' 'projects' %}">CSV</a> <a class="btn btn-outline-primary" href="{% url 'export_excel' 'projects' %}">Excel</a></div></div>
+<div class="col-md-4"><div class="card p-4"><h4>Job Applications</h4><a class="btn btn-primary" href="{% url 'export_csv' 'jobs' %}">CSV</a> <a class="btn btn-outline-primary" href="{% url 'export_excel' 'jobs' %}">Excel</a></div></div>
+<div class="col-md-4"><div class="card p-4"><h4>Clients</h4><a class="btn btn-primary" href="{% url 'export_csv' 'clients' %}">CSV</a> <a class="btn btn-outline-primary" href="{% url 'export_excel' 'clients' %}">Excel</a></div></div>
+<div class="col-md-4"><div class="card p-4"><h4>Payments</h4><a class="btn btn-primary" href="{% url 'export_csv' 'payments' %}">CSV</a> <a class="btn btn-outline-primary" href="{% url 'export_excel' 'payments' %}">Excel</a></div></div>
+</div>
+<div class="card p-4 mt-4"><h4>JSON Backup &amp; Restore</h4>
+<p>Download a full JSON backup of your projects, tasks, skills, experience, education, job applications, freelance clients, project ideas and portfolio settings. Passwords, OTP codes, API keys and session data are <strong>never</strong> included. Image files stay in media storage; the backup keeps their file paths.</p>
+<p><a class="btn btn-primary" href="{% url 'backup_export' %}">Download Full JSON Backup</a>
+{% for section in backup_sections %}<a class="btn btn-outline-primary btn-sm" href="{% url 'backup_export' %}?section={{ section }}">{{ section }}</a> {% endfor %}</p>
+<h5 class="mt-3">Restore from JSON backup</h5>
+<form method="post" enctype="multipart/form-data" action="{% url 'backup_import' %}">{% csrf_token %}{{ import_form.as_p }}
+<button class="btn btn-primary" type="submit">Import / Restore</button></form>
+<p class="text-muted mt-2">Duplicates are detected by name/title and skipped by default, or updated if you choose that mode. An invalid file imports nothing.</p></div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'dashboard_base.html' %}{% block dash %}
+<h1>Portfolio Manager</h1>
+<div class="d-flex gap-2 flex-wrap mb-4">
+<a class="btn btn-primary" href="{% url 'project_add' %}">Add Project</a>
+<a class="btn btn-outline-primary" href="{% url 'dash_skills' %}">Skills</a>
+<a class="btn btn-outline-primary" href="{% url 'dash_experience' %}">Experience</a>
+<a class="btn btn-outline-primary" href="{% url 'dash_education' %}">Education</a>
+<a class="btn btn-outline-primary" href="{% url 'dash_achievements' %}">Achievements</a>
+<a class="btn btn-outline-primary" href="{% url 'settings' %}">Portfolio Content</a></div>
+<h3>Projects (publish control)</h3>
+{% for p in projects %}<div class="card p-3 mb-2"><b>{{ p.name }}</b> — {% if p.is_published %}Published{% else %}Private{% endif %}
+<a href="{% url 'project_preview' p.pk %}">Preview</a></div>{% empty %}<p>No projects.</p>{% endfor %}
+<h3 class="mt-4">Contact Messages (private)</h3>
+{% for m in messages %}<div class="card p-3 mb-2"><b>{{ m.name }}</b> ({{ m.email }})<p>{{ m.subject }}<br>{{ m.message }}</p></div>{% empty %}<p>No messages.</p>{% endfor %}
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'dashboard_base.html' %}{% block dash %}
+<h1>AI Portfolio Assistant</h1><p class="text-muted">Uses only information you provide. Drafts need your approval before publishing.</p>
+<div class="card p-4 mb-4"><form method="post">{% csrf_token %}{{ form.as_p }}
+<button type="submit" class="btn btn-primary">Generate Draft</button></form></div>
+{% for d in drafts %}<div class="card p-4 mb-3"><b>{{ d.get_kind_display }}</b> <span class="badge-soft">{{ d.get_status_display }}</span>
+<pre class="mt-2" style="white-space:pre-wrap">{{ d.content }}</pre>
+{% if d.status == 'draft' %}<div class="d-flex gap-2">
+<form method="post" action="{% url 'draft_decide' d.pk 'approve' %}">{% csrf_token %}<button class="btn btn-primary btn-sm">Approve</button></form>
+<form method="post" action="{% url 'draft_decide' d.pk 'reject' %}">{% csrf_token %}<button class="btn btn-outline-danger btn-sm">Reject</button></form></div>{% endif %}
+</div>{% empty %}<p>No drafts yet.</p>{% endfor %}{% endblock %}

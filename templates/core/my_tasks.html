@@ -1,0 +1,14 @@
+{% extends 'dashboard_base.html' %}{% block dash %}
+<h1>My Tasks</h1>{% if overdue_count %}<div class="alert alert-danger">{{ overdue_count }} overdue task(s)</div>{% endif %}
+<a class="btn btn-primary mb-3" href="{% url 'task_add' %}">Add Task</a>
+<form class="row g-2 mb-3"><div class="col-md-5"><input class="form-control" name="q" value="{{ q }}" placeholder="Search"></div>
+<div class="col-md-3"><select class="form-select" name="status"><option value="">All status</option><option value="pending">Pending</option><option value="in_progress">In Progress</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></div>
+<div class="col-md-2"><button class="btn btn-primary">Filter</button></div></form>
+{% for t in items %}<div class="card p-3 mb-2"><b>{{ t.title }}</b>
+<span class="badge-soft">{{ t.get_priority_display }}</span> <span class="badge-soft">{{ t.get_status_display }}</span>
+{% if t.is_overdue %}<span class="badge bg-danger">Overdue</span>{% endif %}
+<p>{{ t.description }}<br><small>{{ t.category }} · {{ t.start_date|default:'' }} → {{ t.deadline|default:'no deadline' }} {% if t.project %}· {{ t.project.name }}{% endif %}</small></p>
+<div class="d-flex gap-2"><form method="post" action="{% url 'task_complete' t.pk %}">{% csrf_token %}<button class="btn btn-sm btn-primary">{% if t.status == 'completed' %}Reopen{% else %}Complete{% endif %}</button></form>
+<a class="btn btn-sm btn-outline-primary" href="{% url 'task_edit' t.pk %}">Edit</a>
+<form method="post" action="{% url 'task_delete' t.pk %}" onsubmit="return confirm('Delete?')">{% csrf_token %}<button class="btn btn-sm btn-outline-danger">Delete</button></form></div></div>
+{% empty %}<p>No tasks yet. Add your first task.</p>{% endfor %}{% endblock %}

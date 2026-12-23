@@ -1,0 +1,5 @@
+{% extends 'dashboard_base.html' %}{% block dash %}
+<h1>AI Analytics Insights</h1>
+{% for i in insights %}<div class="card p-4 mb-3"><h4>{{ i.title }}</h4><p>{{ i.explanation }}</p>
+<p><small>Supporting data: {{ i.data }}</small></p><p><b>Recommendation:</b> {{ i.recommendation }}</p></div>{% endfor %}
+{% endblock %}

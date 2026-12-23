@@ -1,0 +1,15 @@
+{% extends 'dashboard_base.html' %}{% block dash %}
+<h1>Projects</h1><a class="btn btn-primary mb-3" href="{% url 'project_add' %}">Add Project</a>
+<form class="mb-3"><input class="form-control" name="q" value="{{ q }}" placeholder="Search projects"></form>
+{% for p in items %}<div class="card p-3 mb-2"><b>{{ p.name }}</b>
+<span class="badge-soft">{{ p.get_status_display }}</span> <span class="badge-soft">{{ p.get_visibility_display }}</span>
+{% if p.is_published %}<span class="badge bg-success">Published</span>{% else %}<span class="badge bg-secondary">Private draft</span>{% endif %}
+<div class="progress my-2"><div class="progress-bar" style="width:{{ p.progress }}%"></div></div>
+<div class="d-flex gap-2 flex-wrap">
+<a class="btn btn-sm btn-outline-primary" href="{% url 'project_preview' p.pk %}">Preview</a>
+<form method="post" action="{% url 'project_publish' p.pk %}">{% csrf_token %}<button class="btn btn-sm btn-primary">{% if p.is_published %}Unpublish{% else %}Publish{% endif %}</button></form>
+<a class="btn btn-sm btn-outline-primary" href="{% url 'project_edit' p.pk %}">Edit</a>
+<a class="btn btn-sm btn-outline-primary" href="{% url 'milestone_add' p.pk %}">Add Milestone</a>
+<a class="btn btn-sm btn-outline-primary" href="{% url 'screenshot_add' p.pk %}">Add Screenshot</a>
+<form method="post" action="{% url 'project_delete' p.pk %}" onsubmit="return confirm('Delete?')">{% csrf_token %}<button class="btn btn-sm btn-outline-danger">Delete</button></form>
+</div></div>{% empty %}<p>No projects yet.</p>{% endfor %}{% endblock %}

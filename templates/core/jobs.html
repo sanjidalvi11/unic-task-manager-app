@@ -1,0 +1,11 @@
+{% extends 'dashboard_base.html' %}{% block dash %}
+<h1>Job Application Tracker</h1><p class="text-muted">Private — never shown publicly.</p>
+<a class="btn btn-primary mb-3" href="{% url 'jobs_add' %}">Add Job Application</a>
+<form class="row g-2 mb-3"><div class="col-md-5"><input class="form-control" name="q" value="{{ q }}" placeholder="Search company/position"></div>
+<div class="col-md-3"><select class="form-select" name="status"><option value="">All status</option><option value="planned">Planned</option><option value="applied">Applied</option><option value="under_review">Under Review</option><option value="interview">Interview</option><option value="offer">Offer</option><option value="rejected">Rejected</option><option value="withdrawn">Withdrawn</option></select></div>
+<div class="col-md-2"><button class="btn btn-primary">Filter</button></div></form>
+{% for j in items %}<div class="card p-3 mb-2"><b>{{ j.position }} — {{ j.company }}</b> <span class="badge-soft">{{ j.get_status_display }}</span>
+<p><small>{{ j.location }} · Applied: {{ j.application_date|default:'-' }} · Interview: {{ j.interview_date|default:'-' }} · Follow-up: {{ j.follow_up_date|default:'-' }}</small></p>
+<div class="d-flex gap-2"><a class="btn btn-sm btn-outline-primary" href="{% url 'jobs_edit' j.pk %}">Edit</a>
+<form method="post" action="{% url 'jobs_delete' j.pk %}" onsubmit="return confirm('Delete?')">{% csrf_token %}<button class="btn btn-sm btn-outline-danger">Delete</button></form></div></div>
+{% empty %}<p>No job applications yet.</p>{% endfor %}{% endblock %}

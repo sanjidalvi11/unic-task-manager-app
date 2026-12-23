@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block content %}<div class="container py-5">
+<h1>{% if mode == 'featured' %}Featured Projects{% elif mode == 'case' %}Case Studies{% else %}Portfolio{% endif %}</h1>
+<form class="row g-2 my-4"><div class="col-md-4"><input class="form-control" name="q" value="{{ q }}" placeholder="Search projects"></div>
+<div class="col-md-3"><select class="form-select" name="category"><option value="">All categories</option>{% for c in categories %}<option value="{{ c.slug }}">{{ c.name }}</option>{% endfor %}</select></div>
+<div class="col-md-2"><select class="form-select" name="status"><option value="">All status</option><option value="completed">Completed</option><option value="in_progress">In Progress</option><option value="planned">Planned</option></select></div>
+<div class="col-md-2"><select class="form-select" name="sort"><option value="new">Newest</option><option value="old">Oldest</option><option value="progress">Progress</option><option value="name">Name</option></select></div>
+<div class="col-md-1"><button class="btn btn-primary">Filter</button></div></form>
+<div class="row g-3">{% for p in projects %}{% include 'core/_project_card.html' %}{% empty %}<p>No published projects match.</p>{% endfor %}</div>
+</div>{% endblock %}

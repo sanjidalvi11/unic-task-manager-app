@@ -1,0 +1,8 @@
+{% extends 'dashboard_base.html' %}{% block dash %}
+<h1 class="text-capitalize">{{ request.path }}</h1>
+<a class="btn btn-primary mb-3" href="add/">Add New</a>
+<form class="mb-3"><input class="form-control" name="q" value="{{ q }}" placeholder="Search"></form>
+{% for item in items %}<div class="card p-3 mb-2"><b>{{ item }}</b>
+<div class="d-flex gap-2 mt-2"><a class="btn btn-sm btn-outline-primary" href="{{ item.pk }}/edit/">Edit</a>
+<form method="post" action="{{ item.pk }}/delete/" onsubmit="return confirm('Delete?')">{% csrf_token %}<button class="btn btn-sm btn-outline-danger">Delete</button></form></div></div>
+{% empty %}<p>Nothing here yet. Click Add New.</p>{% endfor %}{% endblock %}

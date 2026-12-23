@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block content %}<div class="container py-5"><h1>Public Analytics</h1>
+<p class="text-muted">Published portfolio data only. Private tasks, jobs, clients and payments are never shown here.</p>
+<div class="row g-3">{% for label,val in data.items %}{% if val|stringformat:'s'|length < 10 %}<div class="col-md-3"><div class="card p-4 text-center"><div class="kpi">{{ val }}</div><div class="text-capitalize">{{ label }}</div></div></div>{% endif %}{% endfor %}</div>
+<div class="row mt-4"><div class="col-md-6"><div class="card p-4"><h4>Projects by Category</h4><canvas id="cat"></canvas></div></div>
+<div class="col-md-6"><div class="card p-4"><h4>Project Status</h4><canvas id="st"></canvas></div></div></div></div>
+<script>const d={{ chart|safe }};
+new Chart(cat,{type:'pie',data:{labels:d.by_category.map(x=>x['category__name']||'General'),datasets:[{data:d.by_category.map(x=>x.n),backgroundColor:['#7c3aed','#a78bfa','#4c1d95','#ddd6fe','#8b5cf6']}]}});
+new Chart(st,{type:'doughnut',data:{labels:d.by_status.map(x=>x.status),datasets:[{data:d.by_status.map(x=>x.n),backgroundColor:['#7c3aed','#a78bfa','#ddd6fe']}]}});</script>
+{% endblock %}
